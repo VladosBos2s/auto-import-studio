@@ -1,0 +1,834 @@
+/* Hallmark · v2.0.0 · theme: custom (dark-carbon-amber) · genre: editorial · shape: workbench · signature: live turnkey customs & Polish akcyza calculator */
+/* critique: component layout modules referencing root tokens only, strict 4px spacing scale, minmax(0,1fr) image tracks, full interaction states */
+
+.pageRoot {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  color: var(--ink-body);
+}
+
+.pageRoot :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.headerInner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brandBlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  background-color: var(--signal-wash);
+  border: 1px solid var(--signal-line);
+  color: var(--signal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.brandCity {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  padding-left: 12px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navItem {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.navItem:hover {
+  color: var(--ink);
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.langGroup {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+}
+
+.langBtn {
+  min-height: 32px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.langBtn:hover {
+  color: var(--ink);
+}
+
+.langBtn:active {
+  transform: translateY(1px);
+}
+
+.langBtn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.langBtnActive {
+  background-color: var(--surface-raised);
+  color: var(--ink);
+}
+
+.headerCta {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.88rem;
+}
+
+/* --- Hero (fits cleanly on 1280x800 first screen) --- */
+.heroSection {
+  padding: 52px 0 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.marketNote {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--signal);
+  padding-left: 12px;
+  border-left: 2px solid var(--signal);
+}
+
+.heroTitle {
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  max-width: 17ch;
+}
+
+.heroSubtitle {
+  font-size: 1.04rem;
+  line-height: 1.58;
+  color: var(--ink-body);
+  max-width: 52ch;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.heroVisual {
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background-color: var(--surface);
+  color: var(--ink-body);
+  aspect-ratio: 16 / 10.5;
+  min-width: 0;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+}
+
+/* --- Section Layout --- */
+.section {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 64ch;
+  margin-bottom: 36px;
+}
+
+.sectionTitle {
+  font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.028em;
+}
+
+.sectionSub {
+  font-size: 0.98rem;
+  color: var(--ink-body);
+  line-height: 1.58;
+}
+
+/* --- Section 01: Signature Turnkey Calculator Workbench --- */
+.calcWorkbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--ink-body);
+  overflow: hidden;
+}
+
+.calcControls {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-right: 1px solid var(--border);
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.controlLabelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.controlLabel {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.priceReadout {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.segmentedThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.segmentedTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.segBtn {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-inset);
+  color: var(--ink-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.segBtn:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.segBtn:active {
+  transform: translateY(1px);
+}
+
+.segBtn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.segBtnActive {
+  border-color: var(--signal);
+  background-color: var(--signal-wash);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.rangeSlider {
+  width: 100%;
+  accent-color: var(--signal);
+  cursor: pointer;
+  height: 8px;
+}
+
+.quickPriceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quickChip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background-color: var(--surface-inset);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.quickChip:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.quickChip:active {
+  transform: translateY(1px);
+}
+
+.quickChip:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.quickChipActive {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* Right Ledger inside Calculator */
+.calcLedger {
+  padding: 32px;
+  background-color: var(--surface-raised);
+  color: var(--ink-body);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ledgerRows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledgerRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.ledgerKey {
+  color: var(--ink-body);
+}
+
+.ledgerVal {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.totalBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.totalLabel {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.totalPrimary {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.totalSecondary {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.savingBanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background-color: var(--save-wash);
+  border: 1px solid var(--save-line);
+  color: var(--save);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* --- Section 02: Imported Vehicles Comparison --- */
+.casesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.caseTile {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--ink-body);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.caseTile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.casePhotoWrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--surface-inset);
+  border-bottom: 1px solid var(--border);
+}
+
+.originTag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
+  background-color: var(--scrim);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.caseBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.caseHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.caseTitle {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.caseEngine {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.caseSpec {
+  font-size: 0.9rem;
+  color: var(--ink-body);
+  line-height: 1.52;
+  flex: 1;
+}
+
+.priceCompare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  gap: 12px;
+}
+
+.priceCol {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.priceCaption {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.priceTurnkey {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.priceMarket {
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+.priceSaved {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--save);
+}
+
+/* --- Section 03: 6-Step Matrix --- */
+.stepsMatrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--ink-body);
+  overflow: hidden;
+}
+
+.stepCell {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stepCell:nth-child(3n) {
+  border-right: none;
+}
+
+.stepCell:nth-child(n + 4) {
+  border-bottom: none;
+}
+
+.stepNum {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.stepTitle {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.stepText {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--ink-body);
+}
+
+/* --- Section 04: 3-Stage Pre-Purchase Inspection Split --- */
+.inspectSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.inspectPhotoWrap {
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--surface);
+  color: var(--ink-body);
+  min-width: 0;
+}
+
+.inspectList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.inspectRow {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.inspectIcon {
+  color: var(--signal);
+  margin-top: 4px;
+}
+
+.inspectRowTitle {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.inspectRowText {
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: var(--ink-body);
+}
+
+/* --- Section 05: Pre-Qualification Lead Form --- */
+.leadGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.leadContactList {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contactLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.contactLine:hover {
+  color: var(--signal);
+}
+
+.formPanel {
+  padding: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+  color: var(--ink-body);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formRowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fieldWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fieldLabel {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sentPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.messengerRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* --- Footer --- */
+.footer {
+  padding: 32px 0;
+  background-color: var(--bg);
+}
+
+.footerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footerNote {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 980px) {
+  .navMenu,
+  .brandCity {
+    display: none;
+  }
+
+  .heroGrid,
+  .calcWorkbench,
+  .inspectSplit,
+  .leadGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .calcControls {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stepsMatrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stepCell:nth-child(3n) {
+    border-right: 1px solid var(--border);
+  }
+
+  .stepCell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .stepCell:nth-child(n + 4) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stepCell:nth-child(n + 5) {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .heroSection {
+    padding: 32px 0 44px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .calcControls,
+  .calcLedger,
+  .formPanel {
+    padding: 20px 16px;
+  }
+
+  .segmentedThree,
+  .casesGrid,
+  .stepsMatrix,
+  .formRowTwo,
+  .messengerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .stepCell,
+  .stepCell:nth-child(2n),
+  .stepCell:nth-child(3n) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stepCell:last-child {
+    border-bottom: none;
+  }
+
+  .heroActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .headerCta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageRoot *,
+  .pageRoot *::before,
+  .pageRoot *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
