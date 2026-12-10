@@ -44,17 +44,17 @@ const STEP_ICONS = [FileText, ShieldCheck, Gavel, Truck, Scale, KeyRound] as con
 const HERO_PILLARS: Record<Lang, { val: string; label: string }[]> = {
   ua: [
     { val: "100%", label: "перевірка Carfax та ЛФП до викупу" },
-    { val: "-22%", label: "середня вигода відносно Otomoto" },
+    { val: "~22%", label: "середня вигода відносно Otomoto" },
     { val: "Договір", label: "фіксація бюджету під ключ" },
   ],
   ru: [
     { val: "100%", label: "проверка Carfax и ЛКП до выкупа" },
-    { val: "-22%", label: "средняя выгода относительно Otomoto" },
+    { val: "~22%", label: "средняя выгода относительно Otomoto" },
     { val: "Договор", label: "фиксация бюджета под ключ" },
   ],
   pl: [
     { val: "100%", label: "raport Carfax i pomiar lakieru" },
-    { val: "-22%", label: "średnia korzyść względem Otomoto" },
+    { val: "~22%", label: "średnia korzyść względem Otomoto" },
     { val: "Umowa", label: "gwarancja budżetu pod klucz" },
   ],
 };
@@ -678,7 +678,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
                             </span>
                           </div>
                           <div className="ai-price-col">
-                            <span className="ai-price-caption">{c.marketLabel}</span>
+                            <span className="ai-price-caption">{dest === 'pl' ? c.marketLabel : c.UkrmarketLabel}</span>
                             <span className="ai-price-market num-tabular">
                               €{formatMoney(car.marketPlEur)}
                             </span>
@@ -825,6 +825,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
                           required
                           placeholder={dest === 'pl' ? '+48 ...' : '+ 38 ...'} // СЮДА
                           value={clientPhone}
+                          maxLength={13}
                           onChange={(e) => setClientPhone(e.target.value)}
                           className="input-field num-tabular"
                         />

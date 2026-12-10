@@ -312,6 +312,7 @@ export const COPY = {
       "Реальне порівняння фінальної вартості авто під ключ із цінами аналогічних комплектацій на Otomoto в Польщі.",
     turnkeyLabel: "Під ключ",
     marketLabel: "Ринок Польщі",
+    UkrmarketLabel: "Ринок України",
     savedLabel: "Економія",
     stepsHeading: "Як проходить пригон авто за 6 етапів",
     steps: [
@@ -420,6 +421,7 @@ export const COPY = {
       "Реальное сравнение финальной стоимости авто под ключ с ценами аналогичных комплектаций на Otomoto в Польше.",
     turnkeyLabel: "Под ключ",
     marketLabel: "Рынок Польши",
+    UkrmarketLabel: "Рынок Польши",
     savedLabel: "Экономия",
     stepsHeading: "Как проходит пригон авто за 6 этапов",
     steps: [
@@ -528,6 +530,7 @@ export const COPY = {
       "Porównanie całkowitego kosztu sprowadzenia auta pod klucz z cenami analogicznych egzemplarzy na Otomoto w Polsce.",
     turnkeyLabel: "Pod klucz",
     marketLabel: "Rynek w Polsce",
+    UkrmarketLabel: "Rynek w Polsce",
     savedLabel: "Oszczędzasz",
     stepsHeading: "Jak wygląda import auta w 6 krokach",
     steps: [
