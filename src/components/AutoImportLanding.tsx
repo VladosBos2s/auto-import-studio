@@ -168,7 +168,8 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
   const [clientName, setClientName] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   const [desiredModel, setDesiredModel] = useState("");
-  const [budgetEur, setBudgetEur] = useState<string>("22000");
+  const [budget, setBudget] = useState<string>("22000");
+ 
   const [isLeadReady, setIsLeadReady] = useState(false);
 
   useEffect(() => {
@@ -216,7 +217,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
   };
 
   const handleTransferCalcToLead = () => {
-    setBudgetEur(String(calc.totalEur));
+    setBudget(String(calc.totalEur));
     const el = document.getElementById("lead-form");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -235,7 +236,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
       `Ім'я: ${clientName || "-"}\n` +
       `Контакт: ${clientPhone || "-"}\n` +
       `Модель: ${desiredModel || "-"}\n` +
-      `Бюджет під ключ: €${budgetEur}\n` +
+      `Бюджет під ключ: €${budget}\n` +
       `Напрямок: ${origin.toUpperCase()} -> ${dest.toUpperCase()}`
   );
 
@@ -606,7 +607,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
                         {formatMoney(animatedTotal)}
                       </div>
                       <div className="ai-total-pln num-tabular">
-                        ≈ {formatMoney(animatedPln)} PLN
+                        {dest === 'pl' ?  `≈ ${formatMoney(animatedPln)} PLN `:  ``}
                       </div>
                     </div>
 
@@ -822,7 +823,7 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
                           id="lead-phone"
                           type="tel"
                           required
-                          placeholder="+48 ..."
+                          placeholder={dest === 'pl' ? '+48 ...' : '+ 38 ...'} // СЮДА
                           value={clientPhone}
                           onChange={(e) => setClientPhone(e.target.value)}
                           className="input-field num-tabular"
@@ -846,16 +847,16 @@ export function AutoImportLanding({ brand }: AutoImportLandingProps) {
 
                     <div className="ai-field-wrap">
                       <label htmlFor="lead-budget" className="ai-field-label">
-                        {c.fieldBudget}
+                        {currency === "eur" ? c.fieldBudget : c.fieldBudgetUSD}
                       </label>
                       <input
                         id="lead-budget"
                         type="number"
                         min={4000}
-                        max={200000}
+                        max={2000000}
                         step={500}
-                        value={budgetEur}
-                        onChange={(e) => setBudgetEur(e.target.value)}
+                        value={budget}
+                        onChange={(e) => setBudget(e.target.value)}
                         className="input-field num-tabular"
                       />
                     </div>

@@ -369,6 +369,7 @@ export const COPY = {
     fieldModel: "Бажана марка / модель або кузов",
     fieldModelPh: "Наприклад: BMW G30, Audi Q5, кросовер від 2020 р.",
     fieldBudget: "Бюджет під ключ (EUR)",
+    fieldBudgetUSD: "Бюджет під ключ (USD)",
     submitLead: "Отримати 3 варіанти авто з розрахунком",
     sentTitle: "Заявку сформовано",
     sentSub:
@@ -476,6 +477,7 @@ export const COPY = {
     fieldModel: "Желаемая марка / модель или кузов",
     fieldModelPh: "Например: BMW G30, Audi Q5, кроссовер от 2020 г.",
     fieldBudget: "Бюджет под ключ (EUR)",
+     fieldBudgetUSD: "Бюджет под ключ (USD)",
     submitLead: "Получить 3 варианта авто с расчётом",
     sentTitle: "Заявка сформирована",
     sentSub:
@@ -583,6 +585,7 @@ export const COPY = {
     fieldModel: "Poszukiwana marka / model lub nadwozie",
     fieldModelPh: "Np. BMW G30, Audi Q5, SUV od 2020 r.",
     fieldBudget: "Budżet pod klucz (EUR)",
+    fieldBudgetUSD: "Budżet pod klucz (USD)",
     submitLead: "Otrzymaj 3 propozycje aut z kosztorysem",
     sentTitle: "Zapytanie gotowe do wysyłki",
     sentSub:
